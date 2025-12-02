@@ -1,5 +1,5 @@
 name: CI MLflow
- 
+
 on:
   push:
     branches:
@@ -7,40 +7,36 @@ on:
   pull_request:
     branches:
       - main
- 
+
 env:
-  CSV_URL: "Project/wine-quality.csv"
+  # PERBAIKAN 1: Hapus "Project/" karena file ada di root
+  CSV_URL: "wine-quality.csv" 
   TARGET_VAR: "quality"
   ALPHA: 0.5
   L1_RATIO: 0.5
   RANDOM_STATE: 42
- 
+
 jobs:
   build:
     runs-on: ubuntu-latest
- 
+
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE
       - uses: actions/checkout@v3
- 
-      # Setup Python 3.12.7
-      - name: Set up Python 3.12.7
+
+      - name: Set up Python 3.12
         uses: actions/setup-python@v4
         with:
-          python-version: "3.12.7"
+          python-version: "3.12"
       
-      # Check Env Variables
-      - name: Check Env
-        run: |
-          echo $CSV_URL
- 
-      # Install mlflow
+      # PERBAIKAN 2: Install dependencies manual
+      # Karena Anda pakai env-manager=local, GitHub Actions perlu diinstallkan library-nya dulu
+      # Saya lihat di repo Anda ada conda.yaml, tapi pakai pip lebih cepat di actions untuk pemula
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install mlflow
+          pip install mlflow pandas scikit-learn numpy
       
-      # Run as a mlflow project
+      # PERBAIKAN 3: Gunakan titik (.) bukan "Project"
       - name: Run mlflow project
         run: |
-          mlflow run Project --env-manager=local 
+          mlflow run . --env-manager=local
