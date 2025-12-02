@@ -1,2 +1,1 @@
-# Latihan-VersionControl
-Latihan version control dicoding
+# Example MLflow project
